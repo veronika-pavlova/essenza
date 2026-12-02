@@ -145,4 +145,15 @@ public int insert(Perfume p) throws SQLException {
         return stmt.executeUpdate();
     }
 }
+public int delete(int id) throws SQLException {
+
+    String sql = "DELETE FROM Perfumes WHERE id = ?";
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setInt(1, id);
+
+        return stmt.executeUpdate();
+    }
+}
 }

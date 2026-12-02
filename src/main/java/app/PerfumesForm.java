@@ -78,6 +78,52 @@ private void refreshTable() {
 
     lblCount.setText("Показани: " + items.size());
 }
+private void deleteSelected() {
+
+    int row = tblPerfumes.getSelectedRow();
+
+    if (row == -1) {
+        JOptionPane.showMessageDialog(this,
+                "Изберете парфюм за изтриване!");
+        return;
+    }
+
+    int modelRow = tblPerfumes.convertRowIndexToModel(row);
+
+    Perfume p = items.get(modelRow);
+
+    int answer = JOptionPane.showConfirmDialog(
+            this,
+            "Сигурни ли сте, че искате да изтриете "
+                    + p.getName() + "?",
+            "Потвърждение",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE
+    );
+
+    if (answer != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    try {
+        if (perfumeRepo.delete(p.getId()) == 0) {
+            JOptionPane.showMessageDialog(this,
+                    "Парфюмът не е намерен в базата!");
+            return;
+        }
+
+        reloadCatalog();
+
+        JOptionPane.showMessageDialog(this,
+                "Парфюмът е изтрит успешно!");
+
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this,
+                ex.getMessage(),
+                "Грешка в базата",
+                JOptionPane.ERROR_MESSAGE);
+    }
+}
 public void reloadCatalog() {
     txtSearch.setText("");
     fillBrands();
@@ -251,6 +297,7 @@ private void applyFilter() {
         btnDelete.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnDelete.setFocusPainted(false);
         btnDelete.setPreferredSize(new java.awt.Dimension(110, 38));
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         javax.swing.GroupLayout pnlCatalogLayout = new javax.swing.GroupLayout(pnlCatalog);
         pnlCatalog.setLayout(pnlCatalogLayout);
@@ -357,6 +404,10 @@ private void applyFilter() {
 cmbBrand.setSelectedIndex(0);
 applyFilter();
     }//GEN-LAST:event_btnClearActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+       deleteSelected();
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
     
 
