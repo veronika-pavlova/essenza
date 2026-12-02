@@ -1,16 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package app;
 
-/**
- *
- * @author Veronica
- */
+import com.formdev.flatlaf.FlatLightLaf;
+
 public class Essenza {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        FlatLightLaf.setup();
+
+        java.awt.EventQueue.invokeLater(() ->
+            new MainForm().setVisible(true)
+        );
     }
 }
