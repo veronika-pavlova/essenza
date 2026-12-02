@@ -72,6 +72,7 @@ public class MainForm extends javax.swing.JFrame {
         btnPerfumes.setText("Каталог на парфюмите");
         btnPerfumes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnPerfumes.setPreferredSize(new java.awt.Dimension(220, 65));
+        btnPerfumes.addActionListener(this::btnPerfumesActionPerformed);
 
         btnStock.setBackground(new java.awt.Color(28, 25, 27));
         btnStock.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -136,13 +137,14 @@ public class MainForm extends javax.swing.JFrame {
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnSales, javax.swing.GroupLayout.DEFAULT_SIZE, 80, Short.MAX_VALUE)
                     .addComponent(btnStock, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 8, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(lblStatus))
         );
 
         mnuPerfumes.setText("Парфюми");
 
         miCatalog.setText("Каталог");
+        miCatalog.addActionListener(this::miCatalogActionPerformed);
         mnuPerfumes.add(miCatalog);
 
         miAddPerfume.setText("Добави парфюм");
@@ -216,6 +218,14 @@ System.exit(0);
         "За приложението",
         javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_miAboutActionPerformed
+
+    private void btnPerfumesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPerfumesActionPerformed
+       new PerfumesForm().setVisible(true);
+    }//GEN-LAST:event_btnPerfumesActionPerformed
+
+    private void miCatalogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCatalogActionPerformed
+        // new PerfumesForm().setVisible(true);
+    }//GEN-LAST:event_miCatalogActionPerformed
 
     /**
      * @param args the command line arguments

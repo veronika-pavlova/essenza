@@ -13,6 +13,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="&#x41a;&#x430;&#x442;&#x430;&#x43b;&#x43e;&#x433;"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="miCatalogActionPerformed"/>
+              </Events>
             </MenuItem>
             <MenuItem class="javax.swing.JMenuItem" name="miAddPerfume">
               <Properties>
@@ -178,7 +181,7 @@
                       <Component id="btnSales" pref="80" max="32767" attributes="0"/>
                       <Component id="btnStock" max="32767" attributes="0"/>
                   </Group>
-                  <EmptySpace pref="8" max="32767" attributes="0"/>
+                  <EmptySpace max="32767" attributes="0"/>
                   <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
               </Group>
           </Group>
@@ -228,6 +231,9 @@
               <Dimension value="[220, 65]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnPerfumesActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnStock">
           <Properties>
