@@ -156,4 +156,31 @@ public int delete(int id) throws SQLException {
         return stmt.executeUpdate();
     }
 }
+public int update(Perfume p) throws SQLException {
+
+    String sql = """
+        UPDATE Perfumes
+        SET name = ?, brand = ?, gender = ?,
+            concentration = ?, fragranceFamily = ?,
+            volume = ?, price = ?, quantity = ?,
+            imagePath = ?
+        WHERE id = ?
+        """;
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, p.getName());
+        stmt.setString(2, p.getBrand());
+        stmt.setString(3, p.getGender());
+        stmt.setString(4, p.getConcentration());
+        stmt.setString(5, p.getFragranceFamily());
+        stmt.setInt(6, p.getVolume());
+        stmt.setDouble(7, p.getPrice());
+        stmt.setInt(8, p.getQuantity());
+        stmt.setString(9, p.getImagePath());
+        stmt.setInt(10, p.getId());
+
+        return stmt.executeUpdate();
+    }
+}
 }

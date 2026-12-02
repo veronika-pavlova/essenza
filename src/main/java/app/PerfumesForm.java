@@ -242,6 +242,7 @@ private void applyFilter() {
         btnEdit.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnEdit.setFocusPainted(false);
         btnEdit.setPreferredSize(new java.awt.Dimension(110, 38));
+        btnEdit.addActionListener(this::btnEditActionPerformed);
 
         btnBack.setBackground(new java.awt.Color(28, 25, 27));
         btnBack.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -388,15 +389,15 @@ private void applyFilter() {
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
-        // TODO add your handling code here:
+        applyFilter();
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void cmbBrandActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbBrandActionPerformed
-        // TODO add your handling code here:
+        applyFilter();
     }//GEN-LAST:event_cmbBrandActionPerformed
 
     private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
-        // TODO add your handling code here:
+        applyFilter();
     }//GEN-LAST:event_txtSearchActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
@@ -408,6 +409,22 @@ applyFilter();
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
        deleteSelected();
     }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditActionPerformed
+        int row = tblPerfumes.getSelectedRow();
+
+if (row == -1) {
+    JOptionPane.showMessageDialog(this,
+        "Изберете парфюм за редактиране!");
+    return;
+}
+
+int modelRow = tblPerfumes.convertRowIndexToModel(row);
+
+Perfume p = items.get(modelRow);
+
+new EditPerfumeForm(db, this, p).setVisible(true);
+    }//GEN-LAST:event_btnEditActionPerformed
 
     
 
