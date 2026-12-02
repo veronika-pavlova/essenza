@@ -78,6 +78,12 @@ private void refreshTable() {
 
     lblCount.setText("Показани: " + items.size());
 }
+public void reloadCatalog() {
+    txtSearch.setText("");
+    fillBrands();
+    cmbBrand.setSelectedIndex(0);
+    loadFromDb();
+}
 private void fillBrands() {
     cmbBrand.removeAllItems();
     cmbBrand.addItem("Всички марки");
@@ -327,7 +333,7 @@ private void applyFilter() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-        // TODO add your handling code here:
+        new AddPerfumeForm(db, this).setVisible(true);
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

@@ -121,4 +121,28 @@ public List<Perfume> search(String brand, String text)
 
     return list;
 }
+public int insert(Perfume p) throws SQLException {
+
+    String sql = """
+        INSERT INTO Perfumes
+        (name, brand, gender, concentration,
+         fragranceFamily, volume, price, quantity, imagePath)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """;
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, p.getName());
+        stmt.setString(2, p.getBrand());
+        stmt.setString(3, p.getGender());
+        stmt.setString(4, p.getConcentration());
+        stmt.setString(5, p.getFragranceFamily());
+        stmt.setInt(6, p.getVolume());
+        stmt.setDouble(7, p.getPrice());
+        stmt.setInt(8, p.getQuantity());
+        stmt.setString(9, p.getImagePath());
+
+        return stmt.executeUpdate();
+    }
+}
 }
