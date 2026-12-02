@@ -4,21 +4,120 @@
  */
 package app;
 
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author Veronica
  */
 public class PerfumesForm extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PerfumesForm.class.getName());
+    private final Connect db;
+    private final PerfumeRepository perfumeRepo;
 
-    /**
-     * Creates new form PerfumesForm
-     */
-    public PerfumesForm() {
-        initComponents();
-        setLocationRelativeTo(null);
+private List<Perfume> items = new ArrayList<>();
+
+private DefaultTableModel tableModel;
+
+private static final String[] COLUMNS = {
+    "Код",
+    "Име",
+    "Марка",
+    "Пол",
+    "Концентрация",
+    "Ароматно семейство",
+    "Милилитри",
+    "Цена (€)",
+    "Наличност"
+};
+
+    public PerfumesForm(Connect db) {
+    this.db = db;
+    perfumeRepo = new PerfumeRepository(db);
+
+    initComponents();
+    setLocationRelativeTo(null);
+
+    tableModel = new DefaultTableModel(COLUMNS, 0) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
+
+    tblPerfumes.setModel(tableModel);
+
+    loadFromDb();
+    fillBrands();
+}
+
+private void loadFromDb() {
+    try {
+        items = perfumeRepo.loadAll();
+        refreshTable();
+
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(
+                this,
+                ex.getMessage(),
+                "Грешка в базата",
+                JOptionPane.ERROR_MESSAGE
+        );
     }
+}
+
+private void refreshTable() {
+    tableModel.setRowCount(0);
+
+    for (Perfume perfume : items) {
+        tableModel.addRow(perfume.getProperties());
+    }
+
+    lblCount.setText("Показани: " + items.size());
+}
+private void fillBrands() {
+    cmbBrand.removeAllItems();
+    cmbBrand.addItem("Всички марки");
+
+    try {
+        for (String brand : perfumeRepo.loadBrands()) {
+            cmbBrand.addItem(brand);
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this,
+                ex.getMessage(),
+                "Грешка в базата",
+                JOptionPane.ERROR_MESSAGE);
+    }
+}
+
+private String selectedBrand() {
+    if (cmbBrand.getSelectedIndex() <= 0) {
+        return null;
+    }
+
+    return (String) cmbBrand.getSelectedItem();
+}
+
+private void applyFilter() {
+    try {
+        items = perfumeRepo.search(
+                selectedBrand(),
+                txtSearch.getText().trim()
+        );
+
+        refreshTable();
+
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this,
+                ex.getMessage(),
+                "Грешка в базата",
+                JOptionPane.ERROR_MESSAGE);
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -64,6 +163,7 @@ public class PerfumesForm extends javax.swing.JFrame {
         txtSearch.setForeground(new java.awt.Color(28, 25, 27));
         txtSearch.setToolTipText("");
         txtSearch.setPreferredSize(new java.awt.Dimension(260, 38));
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
 
         btnSearch.setBackground(new java.awt.Color(28, 25, 27));
         btnSearch.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -72,6 +172,7 @@ public class PerfumesForm extends javax.swing.JFrame {
         btnSearch.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSearch.setFocusPainted(false);
         btnSearch.setPreferredSize(new java.awt.Dimension(110, 38));
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
         btnAdd.setBackground(new java.awt.Color(28, 25, 27));
         btnAdd.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -106,11 +207,13 @@ public class PerfumesForm extends javax.swing.JFrame {
         btnClear.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnClear.setFocusPainted(false);
         btnClear.setPreferredSize(new java.awt.Dimension(110, 38));
+        btnClear.addActionListener(this::btnClearActionPerformed);
 
         cmbBrand.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         cmbBrand.setForeground(new java.awt.Color(28, 25, 27));
         cmbBrand.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
         cmbBrand.setPreferredSize(new java.awt.Dimension(200, 38));
+        cmbBrand.addActionListener(this::cmbBrandActionPerformed);
 
         tblPerfumes.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         tblPerfumes.setForeground(new java.awt.Color(28, 25, 27));
@@ -231,30 +334,25 @@ public class PerfumesForm extends javax.swing.JFrame {
         dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSearchActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new PerfumesForm().setVisible(true));
-    }
+    private void cmbBrandActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbBrandActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbBrandActionPerformed
+
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        txtSearch.setText("");
+cmbBrand.setSelectedIndex(0);
+applyFilter();
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
