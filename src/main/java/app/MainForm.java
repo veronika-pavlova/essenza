@@ -30,21 +30,192 @@ public class MainForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlMain = new javax.swing.JPanel();
+        lblTitle = new javax.swing.JLabel();
+        lblSubtitle = new javax.swing.JLabel();
+        btnPerfumes = new javax.swing.JButton();
+        btnStock = new javax.swing.JButton();
+        btnSales = new javax.swing.JButton();
+        btnReports = new javax.swing.JButton();
+        lblStatus = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        mnuPerfumes = new javax.swing.JMenu();
+        miCatalog = new javax.swing.JMenuItem();
+        miAddPerfume = new javax.swing.JMenuItem();
+        miExit = new javax.swing.JMenuItem();
+        mnuStock = new javax.swing.JMenu();
+        miStock = new javax.swing.JMenuItem();
+        mnuSales = new javax.swing.JMenu();
+        miNewSale = new javax.swing.JMenuItem();
+        mnuReports = new javax.swing.JMenu();
+        miReports = new javax.swing.JMenuItem();
+        mnuHelp = new javax.swing.JMenu();
+        miAbout = new javax.swing.JMenuItem();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        pnlMain.setBackground(new java.awt.Color(245, 239, 230));
+
+        lblTitle.setFont(new java.awt.Font("Serif", 1, 36)); // NOI18N
+        lblTitle.setForeground(new java.awt.Color(197, 165, 114));
+        lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTitle.setText("ESSENZA");
+
+        lblSubtitle.setFont(new java.awt.Font("Serif", 0, 16)); // NOI18N
+        lblSubtitle.setForeground(new java.awt.Color(128, 108, 96));
+        lblSubtitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblSubtitle.setText("P E R F U M E R Y");
+
+        btnPerfumes.setBackground(new java.awt.Color(28, 25, 27));
+        btnPerfumes.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnPerfumes.setForeground(new java.awt.Color(197, 165, 114));
+        btnPerfumes.setText("Каталог на парфюмите");
+        btnPerfumes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnPerfumes.setPreferredSize(new java.awt.Dimension(220, 65));
+
+        btnStock.setBackground(new java.awt.Color(28, 25, 27));
+        btnStock.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnStock.setForeground(new java.awt.Color(197, 165, 114));
+        btnStock.setText("Наличности");
+        btnStock.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        btnSales.setBackground(new java.awt.Color(28, 25, 27));
+        btnSales.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnSales.setForeground(new java.awt.Color(197, 165, 114));
+        btnSales.setText("Продажби");
+        btnSales.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnSales.setPreferredSize(new java.awt.Dimension(220, 65));
+
+        btnReports.setBackground(new java.awt.Color(28, 25, 27));
+        btnReports.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnReports.setForeground(new java.awt.Color(197, 165, 114));
+        btnReports.setText("Справки");
+        btnReports.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        lblStatus.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
+        lblStatus.setForeground(new java.awt.Color(128, 108, 96));
+        lblStatus.setText("Готово");
+
+        javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
+        pnlMain.setLayout(pnlMainLayout);
+        pnlMainLayout.setHorizontalGroup(
+            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(208, 208, 208))
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGap(39, 39, 39)
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnSales, javax.swing.GroupLayout.PREFERRED_SIZE, 246, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnPerfumes, javax.swing.GroupLayout.PREFERRED_SIZE, 246, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(43, 43, 43)
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnReports, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnStock, javax.swing.GroupLayout.DEFAULT_SIZE, 246, Short.MAX_VALUE)))
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGap(243, 243, 243)
+                        .addComponent(lblSubtitle))
+                    .addComponent(lblStatus))
+                .addContainerGap(40, Short.MAX_VALUE))
+        );
+        pnlMainLayout.setVerticalGroup(
+            pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblSubtitle)
+                .addGap(44, 44, 44)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnPerfumes, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnReports, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnSales, javax.swing.GroupLayout.DEFAULT_SIZE, 80, Short.MAX_VALUE)
+                    .addComponent(btnStock, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 8, Short.MAX_VALUE)
+                .addComponent(lblStatus))
+        );
+
+        mnuPerfumes.setText("Парфюми");
+
+        miCatalog.setText("Каталог");
+        mnuPerfumes.add(miCatalog);
+
+        miAddPerfume.setText("Добави парфюм");
+        mnuPerfumes.add(miAddPerfume);
+
+        miExit.setText("Изход");
+        miExit.addActionListener(this::miExitActionPerformed);
+        mnuPerfumes.add(miExit);
+
+        jMenuBar1.add(mnuPerfumes);
+
+        mnuStock.setText("Наличности");
+
+        miStock.setText("Проверка на наличности");
+        mnuStock.add(miStock);
+
+        jMenuBar1.add(mnuStock);
+
+        mnuSales.setText("Продажби");
+
+        miNewSale.setText("Нова продажба");
+        mnuSales.add(miNewSale);
+
+        jMenuBar1.add(mnuSales);
+
+        mnuReports.setText("Справки");
+
+        miReports.setText("Всички справки");
+        mnuReports.add(miReports);
+
+        jMenuBar1.add(mnuReports);
+
+        mnuHelp.setText("Помощ");
+
+        miAbout.setText("За приложението");
+        miAbout.addActionListener(this::miAboutActionPerformed);
+        mnuHelp.add(miAbout);
+
+        jMenuBar1.add(mnuHelp);
+
+        setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(pnlMain, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void miExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miExitActionPerformed
+System.exit(0);        
+    }//GEN-LAST:event_miExitActionPerformed
+
+    private void miAboutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miAboutActionPerformed
+       javax.swing.JOptionPane.showMessageDialog(this,
+        "ESSENZA - Парфюмерия\n"
+        + "Информационна система за управление\n"
+        + "на асортимента и наличностите.\n"
+        + "Версия 1.0",
+        "За приложението",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_miAboutActionPerformed
 
     /**
      * @param args the command line arguments
@@ -72,5 +243,26 @@ public class MainForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnPerfumes;
+    private javax.swing.JButton btnReports;
+    private javax.swing.JButton btnSales;
+    private javax.swing.JButton btnStock;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JLabel lblStatus;
+    private javax.swing.JLabel lblSubtitle;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JMenuItem miAbout;
+    private javax.swing.JMenuItem miAddPerfume;
+    private javax.swing.JMenuItem miCatalog;
+    private javax.swing.JMenuItem miExit;
+    private javax.swing.JMenuItem miNewSale;
+    private javax.swing.JMenuItem miReports;
+    private javax.swing.JMenuItem miStock;
+    private javax.swing.JMenu mnuHelp;
+    private javax.swing.JMenu mnuPerfumes;
+    private javax.swing.JMenu mnuReports;
+    private javax.swing.JMenu mnuSales;
+    private javax.swing.JMenu mnuStock;
+    private javax.swing.JPanel pnlMain;
     // End of variables declaration//GEN-END:variables
 }
