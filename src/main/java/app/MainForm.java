@@ -154,6 +154,7 @@ public MainForm(Connect db) {
         mnuPerfumes.add(miCatalog);
 
         miAddPerfume.setText("Добави парфюм");
+        miAddPerfume.addActionListener(this::miAddPerfumeActionPerformed);
         mnuPerfumes.add(miAddPerfume);
 
         miExit.setText("Изход");
@@ -259,6 +260,12 @@ System.exit(0);
     private void miReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miReportsActionPerformed
       new ReportsForm(db).setVisible(true);
     }//GEN-LAST:event_miReportsActionPerformed
+
+    private void miAddPerfumeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miAddPerfumeActionPerformed
+        PerfumesForm form = new PerfumesForm(db);
+form.setVisible(true);
+form.openAddPerfume();
+    }//GEN-LAST:event_miAddPerfumeActionPerformed
 
     /**
      * @param args the command line arguments
