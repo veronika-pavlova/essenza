@@ -56,6 +56,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="&#x41d;&#x43e;&#x432;&#x430; &#x43f;&#x440;&#x43e;&#x434;&#x430;&#x436;&#x431;&#x430;"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="miNewSaleActionPerformed"/>
+              </Events>
             </MenuItem>
           </SubComponents>
         </Menu>
@@ -277,6 +280,9 @@
               <Dimension value="[220, 65]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSalesActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnReports">
           <Properties>

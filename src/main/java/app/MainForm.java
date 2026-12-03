@@ -90,6 +90,7 @@ public MainForm(Connect db) {
         btnSales.setText("Продажби");
         btnSales.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         btnSales.setPreferredSize(new java.awt.Dimension(220, 65));
+        btnSales.addActionListener(this::btnSalesActionPerformed);
 
         btnReports.setBackground(new java.awt.Color(28, 25, 27));
         btnReports.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -171,6 +172,7 @@ public MainForm(Connect db) {
         mnuSales.setText("Продажби");
 
         miNewSale.setText("Нова продажба");
+        miNewSale.addActionListener(this::miNewSaleActionPerformed);
         mnuSales.add(miNewSale);
 
         jMenuBar1.add(mnuSales);
@@ -239,6 +241,14 @@ System.exit(0);
     private void miStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miStockActionPerformed
        new StockForm(db).setVisible(true);
     }//GEN-LAST:event_miStockActionPerformed
+
+    private void btnSalesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalesActionPerformed
+        new SalesForm(db).setVisible(true);
+    }//GEN-LAST:event_btnSalesActionPerformed
+
+    private void miNewSaleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miNewSaleActionPerformed
+       new SalesForm(db).setVisible(true);
+    }//GEN-LAST:event_miNewSaleActionPerformed
 
     /**
      * @param args the command line arguments

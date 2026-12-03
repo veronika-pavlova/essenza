@@ -193,4 +193,39 @@ public int updateQuantity(int id, int quantity) throws SQLException {
         return stmt.executeUpdate();
     }
 }
+public List<Perfume> loadAvailable() throws SQLException {
+
+    List<Perfume> list = new ArrayList<>();
+
+    String sql = """
+        SELECT id, name, brand, gender, concentration,
+               fragranceFamily, volume, price,
+               quantity, imagePath
+        FROM Perfumes
+        WHERE quantity > 0
+        ORDER BY brand, name
+        """;
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+
+            list.add(new Perfume(
+                rs.getInt("id"),
+                rs.getString("name"),
+                rs.getString("brand"),
+                rs.getString("gender"),
+                rs.getString("concentration"),
+                rs.getString("fragranceFamily"),
+                rs.getInt("volume"),
+                rs.getDouble("price"),
+                rs.getInt("quantity"),
+                rs.getString("imagePath")
+            ));
+        }
+    }
+
+    return list;
+}
 }
