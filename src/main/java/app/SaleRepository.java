@@ -116,4 +116,33 @@ public class SaleRepository {
             conn.setAutoCommit(true);
         }
     }
+    public List<Object[]> loadBestSellers() throws SQLException {
+
+    List<Object[]> list = new ArrayList<>();
+
+    String sql = """
+        SELECT perfumeName, brand,
+               SUM(quantity) AS sold,
+               SUM(totalPrice) AS total
+        FROM Sales
+        GROUP BY perfumeName, brand
+        ORDER BY sold DESC
+        """;
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+
+            list.add(new Object[]{
+                rs.getString("perfumeName"),
+                rs.getString("brand"),
+                rs.getInt("sold"),
+                rs.getDouble("total")
+            });
+        }
+    }
+
+    return list;
+}
 }

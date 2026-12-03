@@ -97,6 +97,7 @@ public MainForm(Connect db) {
         btnReports.setForeground(new java.awt.Color(197, 165, 114));
         btnReports.setText("Справки");
         btnReports.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnReports.addActionListener(this::btnReportsActionPerformed);
 
         lblStatus.setFont(new java.awt.Font("SansSerif", 0, 12)); // NOI18N
         lblStatus.setForeground(new java.awt.Color(128, 108, 96));
@@ -180,6 +181,7 @@ public MainForm(Connect db) {
         mnuReports.setText("Справки");
 
         miReports.setText("Всички справки");
+        miReports.addActionListener(this::miReportsActionPerformed);
         mnuReports.add(miReports);
 
         jMenuBar1.add(mnuReports);
@@ -249,6 +251,14 @@ System.exit(0);
     private void miNewSaleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miNewSaleActionPerformed
        new SalesForm(db).setVisible(true);
     }//GEN-LAST:event_miNewSaleActionPerformed
+
+    private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
+       new ReportsForm(db).setVisible(true);
+    }//GEN-LAST:event_btnReportsActionPerformed
+
+    private void miReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miReportsActionPerformed
+      new ReportsForm(db).setVisible(true);
+    }//GEN-LAST:event_miReportsActionPerformed
 
     /**
      * @param args the command line arguments
