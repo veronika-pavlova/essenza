@@ -183,4 +183,14 @@ public int update(Perfume p) throws SQLException {
         return stmt.executeUpdate();
     }
 }
+public int updateQuantity(int id, int quantity) throws SQLException {
+    String sql = "UPDATE Perfumes SET quantity = ? WHERE id = ?";
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setInt(1, quantity);
+        stmt.setInt(2, id);
+
+        return stmt.executeUpdate();
+    }
+}
 }

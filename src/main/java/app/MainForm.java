@@ -82,6 +82,7 @@ public MainForm(Connect db) {
         btnStock.setForeground(new java.awt.Color(197, 165, 114));
         btnStock.setText("Наличности");
         btnStock.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnStock.addActionListener(this::btnStockActionPerformed);
 
         btnSales.setBackground(new java.awt.Color(28, 25, 27));
         btnSales.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -162,6 +163,7 @@ public MainForm(Connect db) {
         mnuStock.setText("Наличности");
 
         miStock.setText("Проверка на наличности");
+        miStock.addActionListener(this::miStockActionPerformed);
         mnuStock.add(miStock);
 
         jMenuBar1.add(mnuStock);
@@ -227,8 +229,16 @@ System.exit(0);
     }//GEN-LAST:event_btnPerfumesActionPerformed
 
     private void miCatalogActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCatalogActionPerformed
-        // new PerfumesForm().setVisible(true);
+        new PerfumesForm(db).setVisible(true);
     }//GEN-LAST:event_miCatalogActionPerformed
+
+    private void btnStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStockActionPerformed
+        new StockForm(db).setVisible(true);
+    }//GEN-LAST:event_btnStockActionPerformed
+
+    private void miStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miStockActionPerformed
+       new StockForm(db).setVisible(true);
+    }//GEN-LAST:event_miStockActionPerformed
 
     /**
      * @param args the command line arguments
